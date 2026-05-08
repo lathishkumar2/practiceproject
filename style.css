@@ -1,0 +1,82 @@
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+/* Navbar */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: #0d1b7e;
+    color: white;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+button {
+    padding: 10px 20px;
+    background: orange;
+    border: none;
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* Services */
+#services {
+    padding: 50px;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    width: 200px;
+    box-shadow: 0 0 10px #ccc;
+    border-radius: 10px;
+}
+
+/* Contact */
+#contact {
+    padding: 50px;
+    text-align: center;
+    background: #f4f4f4;
+}
+
+.form-box {
+    background: white;
+    padding: 20px;
+    display: inline-block;
+    box-shadow: 0 0 10px #ccc;
+}
+
+input, textarea {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 250px;
+}

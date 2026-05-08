@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SafeMove Packers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>SafeMove Packers</h2>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Safe & Fast Moving Service</h1>
+    <p>We make your shifting stress-free</p>
+    <button onclick="bookNow()">Book Now</button>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <h2>Our Services</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>🏠 House Shifting</h3>
+            <p>Safe packing & moving</p>
+        </div>
+
+        <div class="card">
+            <h3>🏢 Office Shifting</h3>
+            <p>Fast & secure relocation</p>
+        </div>
+
+        <div class="card">
+            <h3>🚗 Vehicle Transport</h3>
+            <p>Reliable vehicle delivery</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <div class="form-box">
+        <form onsubmit="submitForm(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="tel" id="phone" placeholder="Phone Number" required>
+            <textarea id="message" placeholder="Your Message"></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
