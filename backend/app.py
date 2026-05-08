@@ -1,23 +1,36 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from flask_mail import Mail, Message
+from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
 CORS(app)
 
-# EMAIL CONFIG
-app.config['MAIL_SERVER'] = 'smtp.gmail.com'
-app.config['MAIL_PORT'] = 587
-app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = 'lathishk788@gmail.com'
-app.config['MAIL_PASSWORD'] = 'fsyd rqnd onll aoac'
+# DATABASE CONFIG
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///customers.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-mail = Mail(app)
+db = SQLAlchemy(app)
+
+# DATABASE TABLE
+class Customer(db.Model):
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    name = db.Column(db.String(100))
+
+    phone = db.Column(db.String(20))
+
+    message = db.Column(db.Text)
+
+# CREATE DATABASE
+with app.app_context():
+    db.create_all()
 
 @app.route('/')
 def home():
     return "Backend Running"
 
+# SAVE FORM DATA
 @app.route('/contact', methods=['POST'])
 def contact():
 
@@ -27,25 +40,18 @@ def contact():
     phone = data.get('phone')
     message = data.get('message')
 
-    # EMAIL SEND
-    msg = Message(
-        subject="New Customer Request",
-        sender='lathishk788@gmail.com',
-        recipients=['lathishk788@gmail.com']
+    # SAVE TO DATABASE
+    new_customer = Customer(
+        name=name,
+        phone=phone,
+        message=message
     )
 
-    msg.body = f"""
-    New Contact Form Submitted
-
-    Name: {name}
-    Phone: {phone}
-    Message: {message}
-    """
-
-    mail.send(msg)
+    db.session.add(new_customer)
+    db.session.commit()
 
     return jsonify({
-        "message": "Message Sent Successfully"
+        "message": "Customer Saved Successfully"
     })
 
 app.run(debug=True)
